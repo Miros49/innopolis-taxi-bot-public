@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: innopolis
+      POSTGRES_PASSWORD: innopolis
+      POSTGRES_DB: innopolis_taxi
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U innopolis -d innopolis_taxi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bot:
+    build: .
+    environment:
+      TOKEN: ${TOKEN}
+      ADMIN_ID: ${ADMIN_ID}
+      DATABASE_DSN: postgresql+asyncpg://innopolis:innopolis@postgres:5432/innopolis_taxi
+      REDIS_DSN: redis://redis:6379/0
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      TELEGRAM_PROXY_URL: ${TELEGRAM_PROXY_URL:-}
+    command: ["sh", "-c", "alembic upgrade head && python -m main"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pg_data:

@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+.venv
+venv
+__pycache__
+*.pyc
+.ruff_cache
+backups
+logs
+data/legacy_database.db

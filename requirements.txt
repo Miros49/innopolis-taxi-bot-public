@@ -1,0 +1,11 @@
+aiogram[proxy]==3.24.0
+SQLAlchemy==2.0.46
+asyncpg==0.31.0
+alembic==1.18.1
+pydantic==2.12.5
+pydantic-settings==2.12.0
+redis==7.1.0
+phonenumbers==9.0.22
+rapidfuzz==3.14.3
+python-dotenv==1.2.1
+structlog==25.5.0

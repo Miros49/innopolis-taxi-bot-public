@@ -1,0 +1,50 @@
+[project]
+name = "innopolis-taxi-bot"
+version = "0.2.0"
+description = "Telegram taxi bot for Innopolis"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "Innopolis Taxi Bot" }]
+dependencies = [
+    "aiogram[proxy]==3.24.0",
+    "sqlalchemy==2.0.46",
+    "asyncpg==0.31.0",
+    "alembic==1.18.1",
+    "pydantic==2.12.5",
+    "pydantic-settings==2.12.0",
+    "redis==7.1.0",
+    "phonenumbers==9.0.22",
+    "rapidfuzz==3.14.3",
+    "python-dotenv==1.2.1",
+    "structlog==25.5.0",
+]
+
+[project.scripts]
+innopolis-taxi-bot = "main:run"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["main", "config", "i18n", "log_config", "states"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/texts/messages.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "db", "handlers", "i18n", "keyboards", "log_config", "main", "middlewares", "services", "states", "texts"]
+
+[tool.uv]
+managed = true
